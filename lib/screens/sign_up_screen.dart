@@ -1,3 +1,4 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:material_ui/material_ui.dart';
 import '../validators.dart';
@@ -80,6 +81,19 @@ class _SignUpScreenState extends State<SignUpScreen> {
                 ElevatedButton(
                   onPressed: () {
                     if (_formKey.currentState!.validate()) {
+                      final uid = FirebaseAuth.instance.currentUser!.uid;
+                      FirebaseFirestore.instance
+                          .collection('users')
+                          .doc(uid)
+                          .set({
+                            'userId': uid,
+                            'name': _nameController.text,
+                            'email': _emailController.text,
+                            'phone': _phoneController.text,
+                            'travelStyle': _travelStyleController.text,
+                            'createdAt': FieldValue.serverTimestamp(),
+                          })
+                          .catchError((e) => debugPrint('Not saved: $e'));
                       Navigator.push(
                         context,
                         MaterialPageRoute(
