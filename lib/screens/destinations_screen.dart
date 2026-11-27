@@ -4,6 +4,7 @@ import '../flag_image.dart';
 import 'destination_web_screen.dart';
 import 'bucket_list_screen.dart';
 import 'profile_screen.dart';
+import 'buddies_screen.dart';
 
 class DestinationsScreen extends StatefulWidget {
   const DestinationsScreen({super.key});
@@ -40,6 +41,17 @@ class _DestinationsScreenState extends State<DestinationsScreen> {
                 context,
                 MaterialPageRoute(
                   builder: (context) => const ProfileScreen(),
+                ),
+              );
+            },
+          ),
+          IconButton(
+            icon: const Icon(Icons.groups),
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const BuddiesScreen(),
                 ),
               );
             },

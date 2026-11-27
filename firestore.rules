@@ -1,0 +1,17 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{userId} {
+      // Any signed-in traveler may read profiles (Travel Buddies needs this).
+      allow read: if request.auth != null;
+      // Only the owner may create/update their own profile, with a short name.
+      allow create, update: if request.auth != null
+        && request.auth.uid == userId
+        && request.resource.data.userId == userId
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 50;
+      allow delete: if false;
+    }
+  }
+}
