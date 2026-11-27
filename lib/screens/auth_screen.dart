@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:material_ui/material_ui.dart';
+import '../services/presence_service.dart';
 import '../validators.dart';
 import 'sign_up_screen.dart';
 import 'welcome_screen.dart';
@@ -12,6 +13,7 @@ Future<void> openAfterAuth(BuildContext context, {bool replace = true}) async {
   final doc =
       await FirebaseFirestore.instance.collection('users').doc(uid).get();
   if (!context.mounted) return;
+  if (doc.exists) PresenceService.start();
 
   final route = MaterialPageRoute(
     builder: (context) => doc.exists

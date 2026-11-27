@@ -1,13 +1,18 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:material_ui/material_ui.dart';
 import 'firebase_options.dart';
 import 'screens/start_screen.dart';
+import 'services/presence_service.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );
+  if (FirebaseAuth.instance.currentUser != null) {
+    PresenceService.start(); // returning user
+  }
   runApp(const WanderlyApp());
 }
 
@@ -18,8 +23,31 @@ class WanderlyApp extends StatefulWidget {
   State<WanderlyApp> createState() => _WanderlyAppState();
 }
 
-class _WanderlyAppState extends State<WanderlyApp> {
+class _WanderlyAppState extends State<WanderlyApp>
+    with WidgetsBindingObserver {
   ThemeMode _themeMode = ThemeMode.light;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    print('Lifecycle: $state');
+    if (state == AppLifecycleState.resumed) {
+      PresenceService.setOnline();
+    } else if (state == AppLifecycleState.paused) {
+      PresenceService.setOffline();
+    }
+  }
 
   void _toggleTheme() {
     setState(() {

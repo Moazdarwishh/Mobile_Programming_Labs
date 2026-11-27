@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:material_ui/material_ui.dart';
+import '../services/presence_service.dart';
 import '../validators.dart';
 import 'welcome_screen.dart';
 
@@ -101,6 +102,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                               WelcomeScreen(name: _nameController.text),
                         ),
                       );
+                      PresenceService.start();
                     }
                   },
                   child: const Text('Continue'),
