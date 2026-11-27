@@ -14,15 +14,15 @@ The published rules are kept in [`firestore.rules`](firestore.rules) and
 [`database.rules.json`](database.rules.json).
 
 **(a) Why is presence in Realtime Database and profiles in Firestore?**
-Presence is a tiny value that changes every few seconds and must flip to offline
-even when a phone loses signal, and Realtime Database has `onDisconnect()` built in,
-so the server writes "offline" for us. Profiles are slow-changing records that we
-want to sort and query (Travel Buddies orders them by name), which is what
-Firestore's collections and documents are made for.
+Presence changes all the time and has to switch to offline even if the phone
+suddenly loses internet, and Realtime Database can do this with onDisconnect(),
+which tells the server to write "offline" for us. Profiles change rarely and we
+need to sort and list them (Travel Buddies orders them by name), so they fit
+better as documents in a Firestore collection.
 
 **(b) Which line stops traveler A from editing traveler B's profile, and what if it were missing?**
-The line `request.auth.uid == userId` in the `allow create, update` rule only lets a
-signed-in traveler write the document whose id is their own uid, so A's write to
-`users/<B's uid>` is denied (shown in the Rules Playground). Without it, any
-signed-in traveler could overwrite another traveler's name, email, phone and travel
-style, for example renaming B to "Hacked".
+The line `request.auth.uid == userId` only allows a traveler to write the
+document that has their own uid, so in the Rules Playground moaz updating ali's
+profile was denied, while ali updating his own profile was allowed. Without this
+line any signed-in traveler could change someone else's profile, for example
+renaming them to "Hacked" or changing their email and phone.
