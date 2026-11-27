@@ -1,5 +1,6 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:material_ui/material_ui.dart';
-import 'sign_up_screen.dart';
+import 'auth_screen.dart';
 
 class StartScreen extends StatelessWidget {
   const StartScreen({super.key, required this.onToggleTheme});
@@ -38,12 +39,16 @@ class StartScreen extends StatelessWidget {
               const SizedBox(height: 20),
               ElevatedButton(
                 onPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => const SignUpScreen(),
-                    ),
-                  );
+                  if (FirebaseAuth.instance.currentUser == null) {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const AuthScreen(),
+                      ),
+                    );
+                  } else {
+                    openAfterAuth(context, replace: false);
+                  }
                 },
                 child: const Text('Start Exploring'),
               ),
