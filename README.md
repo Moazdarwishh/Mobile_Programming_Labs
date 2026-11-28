@@ -1,12 +1,6 @@
 # Wanderly — CSE431 Mobile Programming Labs
 
-A Flutter travel app built up lab by lab (Labs 2–5): sign in, a traveler profile,
-live destinations with favorites and an offline cache, and Travel Buddies with
-live online/offline presence.
-
-The Firebase config (`lib/firebase_options.dart`, `android/app/google-services.json`)
-is not committed. To run the project, connect your own Firebase project with
-`flutterfire configure`.
+A Flutter travel app 
 
 ## Lab 5 — Security Rules
 
